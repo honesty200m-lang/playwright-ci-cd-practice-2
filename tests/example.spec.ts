@@ -20,10 +20,10 @@ test('get started link', async ({ page }) => {
 });
 
 
-  test('homepage displays Get started link', async ({ page }) => {
+ test('homepage displays Playwright heading', async ({ page }) => {
   await page.goto('https://playwright.dev/');
 
   await expect(
-    page.getByRole('link', { name: 'Get started' })
+    page.getByRole('heading', { level: 1 })
   ).toBeVisible();
 });
