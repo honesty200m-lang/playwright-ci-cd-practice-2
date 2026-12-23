@@ -27,3 +27,11 @@ test('get started link', async ({ page }) => {
     page.getByRole('heading', { level: 1 })
   ).toBeVisible();
 });
+
+test('homepage displays an incorrect heading', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+
+  await expect(
+    page.getByRole('heading', { name: 'Playwright Test' })
+  ).toBeVisible();
+});
