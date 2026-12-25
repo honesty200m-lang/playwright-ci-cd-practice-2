@@ -11,7 +11,7 @@ test('has title', async ({ page }) => {
 test('get started link', async ({ page }) => {
   await page.goto('https://playwright.dev/');
 
-  // Click the get started link.
+  // Click the get started link
   await page.getByRole('link', { name: 'Get started' }).click();
 
   // Expects page to have a heading with the name of Installation.
@@ -34,4 +34,13 @@ test('homepage displays an incorrect heading', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Playwright Test' })
   ).toBeVisible();
+});
+
+
+
+test('Verify GitHub secret is available', async () => {
+    const demoToken = process.env.DEMO_TOKEN;
+
+
+  expect(demoToken).toBeTruthy();
 });
