@@ -37,10 +37,8 @@ test('homepage displays an incorrect heading', async ({ page }) => {
 });
 
 
-
 test('Verify GitHub secret is available', async () => {
-    const demoToken = process.env.DEMO_TOKEN;
-
+  const demoToken = process.env.DEMO_TOKEN;
 
   expect(demoToken).toBeTruthy();
 });
